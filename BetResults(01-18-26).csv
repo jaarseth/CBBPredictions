@@ -1,0 +1,4 @@
+Date,Time,AwayTeam,HomeTeam,PredictedScore,AwayAdjO,AwayAdjD,AwayRank,AwaySOS,AwayLuck,AwayLast10,HomeAdjO,HomeAdjD,HomeRank,HomeSOS,HomeLuck,HomeLast10,HomeCourtAdj,RoadAdj,PredictedAway,PredictedHome,PredictedSpread,PredictedTotal,BettingSpread,BettingTotal,SpreadEdge,TotalEdge,HasValue,Recommendation,Confidence
+2026-01-18,12:00,Penn State Nittany Lions,Maryland Terrapins,82-83,115.9,109.8,111,-2.6,-0.0,0.0,109.9,106.4,129,-3.1,-0.0,0.0,3.5,-3.5,81.8,82.6,-0.8,164.4,-1.5,146.5,0.7,17.9,1," | OVER 146.5",
+2026-01-18,18:30,Arizona St Sun Devils,Houston Cougars,72-89,118.3,108.5,89,-0.8,0.1,-0.0,123.2,92.0,3,4.5,0.1,-0.0,3.5,-3.5,72.5,89.4,-17.0,161.9,-18.0,144.0,1.0,17.9,1," | OVER 144.0",
+2026-01-18,19:00,Washington St Cougars,San Francisco Dons,77-82,111.5,108.6,136,-5.7,-0.1,0.0,113.1,106.0,104,-3.4,-0.0,0.0,3.5,-3.5,76.8,82.5,-5.7,159.3,-5.5,144.5,-0.2,14.8,1," | OVER 144.5",

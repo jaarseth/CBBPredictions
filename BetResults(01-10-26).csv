@@ -1,0 +1,18 @@
+Date,Time,AwayTeam,HomeTeam,PredictedScore,AwayAdjO,AwayAdjD,AwayRank,AwaySOS,AwayLuck,AwayLast10,HomeAdjO,HomeAdjD,HomeRank,HomeSOS,HomeLuck,HomeLast10,HomeCourtAdj,RoadAdj,PredictedAway,PredictedHome,PredictedSpread,PredictedTotal,BettingSpread,BettingTotal,SpreadEdge,TotalEdge,HasValue,Recommendation,Confidence
+2026-01-10,12:00,Arizona Wildcats,TCU Horned Frogs,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-6.5,0,0,0,1,"TCU Horned Frogs +6.5",High
+2026-01-10,12:00,Wisconsin Badgers,Michigan Wolverines,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-18.5,0,0,0,1,"Wisconsin Badgers +18.5",High
+2026-01-10,12:00,Oklahoma St Cowboys,Iowa State Cyclones,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-18.5,0,0,0,1,"Oklahoma St Cowboys +18.5",High
+2026-01-10,12:00,DePaul Blue Demons,UConn Huskies,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-19.5,0,0,0,1,"DePaul Blue Demons +19.5",High
+2026-01-10,12:00,Penn State Nittany Lions,Purdue Boilermakers,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-23.5,0,0,0,1,"Penn State Nittany Lions +23.5",High
+2026-01-10,12:00,SMU Mustangs,Duke Blue Devils,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-14.5,0,0,0,1,"SMU Mustangs +14.5",High
+2026-01-10,12:00,Houston Cougars,Baylor Bears,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-2.5,0,0,0,1,"Houston Cougars -2.5",High
+2026-01-10,12:00,BYU Cougars,Utah Utes,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-13.5,0,0,0,1,"Utah Utes +13.5",High
+2026-01-10,12:00,Nebraska Cornhuskers,Indiana Hoosiers,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-4.5,0,0,0,1,"Nebraska Cornhuskers +4.5",High
+2026-01-10,12:00,Texas Longhorns,Alabama Crimson Tide,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-11.5,0,0,0,1,"Texas Longhorns +11.5",High
+2026-01-10,12:00,Texas Tech Red Raiders,Colorado Buffaloes,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-5.5,0,0,0,1,"Colorado Buffaloes +5.5",High
+2026-01-10,12:00,Arkansas Razorbacks,Auburn Tigers,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-2.5,0,0,0,1,"Auburn Tigers -2.5",High
+2026-01-10,12:00,Wake Forest Demon Deacons,North Carolina Tar Heels,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-10.5,0,0,0,1,"Wake Forest Demon Deacons +10.5",High
+2026-01-10,12:00,Boston College Eagles,Louisville Cardinals,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-20.5,0,0,0,1,"Boston College Eagles +20.5",High
+2026-01-10,12:00,Tennessee Volunteers,Florida Gators,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-5.5,0,0,0,1,"Tennessee Volunteers +5.5",High
+2026-01-10,12:00,Kansas Jayhawks,West Virginia Mountaineers,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-3.5,0,0,0,1,"Kansas Jayhawks -3.5",High
+2026-01-10,12:00,Stanford Cardinal,Virginia Cavaliers,0-0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,-3.5,0,0,0,0,-11.5,0,0,0,1,"Stanford Cardinal +11.5",Medium
