@@ -1,0 +1,124 @@
+CBB ANALYZER SCORE CALCULATION FORMULA
+======================================
+
+INPUT DATA (per team):
+- AdjO (Adjusted Offensive Efficiency)
+- AdjD (Adjusted Defensive Efficiency)
+- AdjT (Adjusted Tempo)
+- Rank (Barthag rank)
+- Barthag (win probability)
+- SOS (Strength of Schedule)
+- Luck (luck rating)
+- HCA (Home Court Advantage - home vs road efficiency diff)
+- Q1 Record, Q2 Record (optional)
+- Last10Net (optional)
+
+CONSTANTS:
+- nationalAvg = 100.0
+
+======================================
+STEP 1: BASE EFFICIENCY
+======================================
+expectedTempo = (home.AdjT + away.AdjT) / 2
+
+homePts = (home.AdjO * away.AdjD / 100) * expectedTempo / 100
+awayPts = (away.AdjO * home.AdjD / 100) * expectedTempo / 100
+
+======================================
+STEP 2: HOME COURT ADVANTAGE
+======================================
+scaledHCA = home.HCA * expectedTempo / 100
+
+homePts = homePts + scaledHCA / 2
+awayPts = awayPts - scaledHCA / 2
+
+(default HCA = 3.5 if no data)
+
+======================================
+STEP 3: Q1/Q2 BONUS (if data available)
+======================================
+q1q2WinPct = (Q1wins + Q2wins) / (Q1games + Q2games)
+q1q2Bonus = (q1q2WinPct - 0.4) * 5
+q1q2Bonus = clamp(q1q2Bonus, -1.5, 2.0)
+
+If opponent rank <= 50:
+  pts = pts + q1q2Bonus * 0.8
+
+======================================
+STEP 4: STRENGTH OF SCHEDULE
+======================================
+sosDiff = home.SOS - away.SOS
+sosAdj = sosDiff * 4
+sosAdj = clamp(sosAdj, -2, 2)
+
+homePts = homePts + sosAdj / 2
+awayPts = awayPts - sosAdj / 2
+
+======================================
+STEP 5: LUCK REGRESSION
+======================================
+luckWeight = 0.6
+
+homePts = homePts - (home.Luck * 0.6)
+awayPts = awayPts - (away.Luck * 0.6)
+
+======================================
+STEP 6: RECENCY (if data available)
+======================================
+recencyWeight = 0.6
+
+homePts = homePts + (home.Last10Net * 0.6)
+awayPts = awayPts + (away.Last10Net * 0.6)
+
+======================================
+STEP 7: MOMENTUM/STREAK
+======================================
+For each team:
+  streak = 0
+  streak = streak + Last10Net * 0.5
+
+  if rank <= 10:  streak += 0.6
+  if rank <= 25:  streak += 0.3
+  if rank > 60:   streak -= 0.3
+
+  streak = streak - Luck * 0.2
+
+homePts = homePts + homeStreak
+awayPts = awayPts + awayStreak
+
+
+======================================
+STEP 9: BARTHAG ADJUSTMENT
+======================================
+barthagDiff = home.Barthag - away.Barthag
+pythagAdj = barthagDiff * 30
+pythagAdj = clamp(pythagAdj, -5, 5)
+
+currentSpread = awayPts - homePts
+pythagSpread = -pythagAdj
+blendedSpread = currentSpread * 0.75 + pythagSpread * 0.25
+
+adjustment = blendedSpread - currentSpread
+homePts = homePts - adjustment / 2
+awayPts = awayPts + adjustment / 2
+
+======================================
+STEP 10: QUALITY WINS BONUS
+======================================
+If Q1wins >= 5: pts += 0.8
+If Q1wins >= 3: pts += 0.4
+
+======================================
+FINAL OUTPUT
+======================================
+predictedSpread = awayPts - homePts
+predictedTotal = homePts + awayPts
+
+spreadEdge = predictedSpread - bettingSpread
+totalEdge = predictedTotal - bettingTotal
+
+VALUE BET THRESHOLDS:
+- Spread bet: |spreadEdge| >= 2 pts
+- Confidence High:   |spreadEdge| >= 4 pts
+- Confidence Medium: |spreadEdge| >= 3 pts
+- Confidence Low:    |spreadEdge| >= 2 pts

@@ -1,0 +1,14 @@
+# API keys - never commit these
+odds_api_key.txt
+
+# MATLAB cache files
+*.mat
+*.asv
+*.m~
+
+# Generated data (can be re-fetched)
+cbb_efficiency_cache.mat
+
+# OS files
+.DS_Store
+Thumbs.db
