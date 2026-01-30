@@ -1,0 +1,4 @@
+Date,Time,AwayTeam,HomeTeam,PredictedScore,AwayAdjO,AwayAdjD,AwayRank,AwaySOS,AwayLuck,AwayLast10,HomeAdjO,HomeAdjD,HomeRank,HomeSOS,HomeLuck,HomeLast10,HomeCourtAdj,RoadAdj,PredictedAway,PredictedHome,PredictedSpread,PredictedTotal,BettingSpread,BettingTotal,SpreadEdge,TotalEdge,HasValue,Recommendation,Confidence
+2026-01-23,18:00,Indiana Hoosiers,Rutgers Scarlet Knights,89-76,124.4,101.7,25,-0.3,-0.1,0.1,108.9,109.8,179,-2.7,0.1,-0.0,3.5,-3.5,88.5,76.4,12.2,164.9,6.5,147.5,5.7,17.4,1,"Indiana Hoosiers -6.5 | OVER 147.5",High
+2026-01-23,20:00,Ohio State Buckeyes,Michigan Wolverines,78-96,122.4,104.7,41,0.5,0.0,-0.0,128.6,90.9,1,5.5,0.0,-0.0,3.5,-3.5,78.1,96.0,-17.9,174.1,-15.5,164.5,-2.4,9.6,1,"Michigan Wolverines -15.5 | OVER 164.5",Low
+2026-01-23,20:00,Marquette Golden Eagles,Butler Bulldogs,79-89,109.7,106.3,130,-6.0,-0.1,0.1,118.6,104.1,52,-0.4,0.0,-0.0,3.5,-3.5,79.2,89.4,-10.2,168.6,-6.5,159.5,-3.7,9.1,1,"Butler Bulldogs -6.5 | OVER 159.5",Medium

@@ -94,6 +94,8 @@ function betBacktestAll()
             continue;
         end
 
+        fprintf('  Found %d final games from ESPN\n', length(scores));
+
         % Track daily record
         dayRecord = struct('date', displayDate, 'High', [0 0], 'Medium', [0 0], 'Low', [0 0]);
 
@@ -105,13 +107,13 @@ function betBacktestAll()
             if ismember('Recommendation', data.Properties.VariableNames)
                 recVal = data.Recommendation(i);
                 if ~ismissing(recVal)
-                    rec = char(recVal);
+                    rec = strtrim(char(recVal));
                 end
             end
             if ismember('Confidence', data.Properties.VariableNames)
                 confVal = data.Confidence(i);
                 if ~ismissing(confVal)
-                    conf = char(confVal);
+                    conf = strtrim(char(confVal));
                 end
             end
 
@@ -135,10 +137,13 @@ function betBacktestAll()
             awayTeam = char(data.AwayTeam(i));
             homeTeam = char(data.HomeTeam(i));
 
+            fprintf('    [DEBUG] %s @ %s (%s conf)\n', awayTeam, homeTeam, conf);
+
             % Find the game score
             [awayScore, homeScore, found] = findGameScore(scores, awayTeam, homeTeam);
 
             if ~found
+                fprintf('    [SKIP] Could not find score for: %s @ %s\n', awayTeam, homeTeam);
                 continue;
             end
 
@@ -306,7 +311,7 @@ function scores = fetchScoresForDate(espnDate)
     scores = {};
 
     try
-        url = sprintf('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=%s&limit=500', espnDate);
+        url = sprintf('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=%s&limit=500&groups=50', espnDate);
         options = weboptions('Timeout', 30, 'ContentType', 'json');
         data = webread(url, options);
 
@@ -321,7 +326,12 @@ function scores = fetchScoresForDate(espnDate)
             if ~isfield(event, 'status')
                 continue;
             end
-            if ~strcmp(event.status.type.name, 'STATUS_FINAL')
+            statusName = '';
+            if isfield(event.status, 'type') && isfield(event.status.type, 'name')
+                statusName = event.status.type.name;
+            end
+            % Accept both STATUS_FINAL and just FINAL
+            if ~contains(lower(statusName), 'final')
                 continue;
             end
 
@@ -372,9 +382,17 @@ function [awayScore, homeScore, found] = findGameScore(scores, awayTeam, homeTea
         gameAway = lower(game.awayTeam);
         gameHome = lower(game.homeTeam);
 
-        % Try matching
+        % Try multiple matching strategies
         awayMatch = contains(gameAway, awayShort) || contains(awayShort, strtok(gameAway));
         homeMatch = contains(gameHome, homeShort) || contains(homeShort, strtok(gameHome));
+
+        % Also try matching just the first word of each
+        if ~awayMatch
+            awayMatch = strcmp(strtok(gameAway), strtok(awayShort));
+        end
+        if ~homeMatch
+            homeMatch = strcmp(strtok(gameHome), strtok(homeShort));
+        end
 
         if awayMatch && homeMatch
             awayScore = game.awayScore;
@@ -382,6 +400,14 @@ function [awayScore, homeScore, found] = findGameScore(scores, awayTeam, homeTea
             found = true;
             return;
         end
+    end
+
+    % Debug: print what we were looking for and what ESPN has
+    fprintf('      Looking for: "%s" @ "%s"\n', awayShort, homeShort);
+    fprintf('      ESPN games available:\n');
+    for i = 1:length(scores)
+        game = scores{i};
+        fprintf('        %s @ %s\n', game.awayTeam, game.homeTeam);
     end
 end
 

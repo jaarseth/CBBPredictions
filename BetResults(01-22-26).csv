@@ -1,0 +1,3 @@
+Date,Time,AwayTeam,HomeTeam,PredictedScore,AwayAdjO,AwayAdjD,AwayRank,AwaySOS,AwayLuck,AwayLast10,HomeAdjO,HomeAdjD,HomeRank,HomeSOS,HomeLuck,HomeLast10,HomeCourtAdj,RoadAdj,PredictedAway,PredictedHome,PredictedSpread,PredictedTotal,BettingSpread,BettingTotal,SpreadEdge,TotalEdge,HasValue,Recommendation,Confidence
+2026-01-22,19:00,Arkansas St Red Wolves,Georgia Southern Eagles,94-95,126.7,104.3,26,2.1,0.0,-0.0,122.0,102.0,29,1.7,0.1,-0.0,3.5,-3.5,94.3,94.6,-0.3,188.9,2.0,175.5,-2.3,13.4,1,"Georgia Southern Eagles +2.0 | OVER 175.5",Low
+2026-01-22,19:00,Wisconsin Badgers,Penn State Nittany Lions,90-84,121.9,103.7,38,1.2,0.0,-0.0,115.9,109.8,111,-2.6,-0.0,0.0,3.5,-3.5,90.2,84.4,5.8,174.6,5.5,160.5,0.3,14.1,1," | OVER 160.5",
